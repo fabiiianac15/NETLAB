@@ -10,13 +10,26 @@ gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin)
 
 export let lenis: Lenis | null = null
 
+const tick = (t: number) => lenis?.raf(t * 1000)
+
 /** Lenis conduce el scroll; ScrollTrigger se actualiza con cada frame de Lenis. */
 export function initSmoothScroll() {
   if (reducedMotion.value || lenis) return
   lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 })
   lenis.on('scroll', ScrollTrigger.update)
-  gsap.ticker.add((t) => lenis?.raf(t * 1000))
+  gsap.ticker.add(tick)
   gsap.ticker.lagSmoothing(0)
+}
+
+/**
+ * Las pantallas tipo aplicación (el laboratorio) usan scroll nativo: tienen paneles
+ * con su propio scroll y el foco por teclado debe poder desplazar la página.
+ */
+export function stopSmoothScroll() {
+  if (!lenis) return
+  gsap.ticker.remove(tick)
+  lenis.destroy()
+  lenis = null
 }
 
 export function scrollTop() {

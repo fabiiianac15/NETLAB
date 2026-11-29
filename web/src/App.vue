@@ -1,14 +1,21 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { watch } from 'vue'
+import { useRoute } from 'vue-router'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
-import { initSmoothScroll } from './lib/scroll'
+import { initSmoothScroll, stopSmoothScroll } from './lib/scroll'
 
-onMounted(initSmoothScroll)
+// Scroll suave en las páginas editoriales; nativo en el laboratorio.
+const route = useRoute()
+watch(
+  () => route.name,
+  (name) => (name === 'lab' ? stopSmoothScroll() : initSmoothScroll()),
+  { immediate: true },
+)
 </script>
 
 <template>
-  <a class="skip" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <SiteHeader />
   <main id="main">
     <RouterView v-slot="{ Component, route }">
@@ -21,7 +28,7 @@ onMounted(initSmoothScroll)
 </template>
 
 <style>
-.skip {
+.skip-link {
   position: fixed;
   top: -60px;
   left: 16px;
@@ -31,7 +38,7 @@ onMounted(initSmoothScroll)
   color: var(--paper);
   border-radius: 8px;
 }
-.skip:focus {
+.skip-link:focus {
   top: 12px;
 }
 .page-enter-active {
