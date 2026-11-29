@@ -1,0 +1,181 @@
+{
+  "id": "lesson",
+  "label": "Lesson",
+  "repeatable": true,
+  "status": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "Slug"
+        }
+      },
+      "title": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Título",
+          "single": "heading1"
+        }
+      },
+      "order": {
+        "type": "Number",
+        "config": {
+          "label": "Orden"
+        }
+      },
+      "level": {
+        "type": "Number",
+        "config": {
+          "label": "Nivel (0-9)"
+        }
+      },
+      "minutes": {
+        "type": "Number",
+        "config": {
+          "label": "Minutos"
+        }
+      },
+      "goal": {
+        "type": "Text",
+        "config": {
+          "label": "Qué vas a aprender"
+        }
+      },
+      "explanation": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Explicación",
+          "multi": "paragraph,strong,em,hyperlink"
+        }
+      },
+      "analogy": {
+        "type": "Text",
+        "config": {
+          "label": "Analogía"
+        }
+      },
+      "diagram": {
+        "type": "Select",
+        "config": {
+          "label": "Diagrama",
+          "options": [
+            "two-hosts",
+            "devices",
+            "osi",
+            "arp",
+            "ipv4"
+          ],
+          "default_value": "two-hosts"
+        }
+      },
+      "example_title": {
+        "type": "Text",
+        "config": {
+          "label": "Título del ejemplo"
+        }
+      },
+      "example_lines": {
+        "type": "Group",
+        "config": {
+          "label": "Ejemplo guiado",
+          "fields": {
+            "cmd": {
+              "type": "Text",
+              "config": {
+                "label": "Comando"
+              }
+            },
+            "note": {
+              "type": "Text",
+              "config": {
+                "label": "Explicación"
+              }
+            }
+          }
+        }
+      },
+      "practice": {
+        "type": "Group",
+        "config": {
+          "label": "Práctica",
+          "fields": {
+            "item": {
+              "type": "Text",
+              "config": {
+                "label": "Elemento"
+              }
+            }
+          }
+        }
+      },
+      "challenge": {
+        "type": "Text",
+        "config": {
+          "label": "Reto"
+        }
+      },
+      "check": {
+        "type": "Group",
+        "config": {
+          "label": "Comprobación",
+          "fields": {
+            "item": {
+              "type": "Text",
+              "config": {
+                "label": "Elemento"
+              }
+            }
+          }
+        }
+      },
+      "summary": {
+        "type": "Group",
+        "config": {
+          "label": "Resumen",
+          "fields": {
+            "item": {
+              "type": "Text",
+              "config": {
+                "label": "Elemento"
+              }
+            }
+          }
+        }
+      },
+      "quiz": {
+        "type": "Group",
+        "config": {
+          "label": "Quiz",
+          "fields": {
+            "prompt": {
+              "type": "Text",
+              "config": {
+                "label": "Pregunta"
+              }
+            },
+            "options": {
+              "type": "Text",
+              "config": {
+                "label": "Opciones (una por línea)"
+              }
+            },
+            "answer": {
+              "type": "Number",
+              "config": {
+                "label": "Índice correcto (0..n)"
+              }
+            },
+            "explanation": {
+              "type": "Text",
+              "config": {
+                "label": "Explicación"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

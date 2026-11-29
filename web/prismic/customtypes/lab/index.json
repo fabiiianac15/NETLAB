@@ -1,0 +1,186 @@
+{
+  "id": "lab",
+  "label": "Lab",
+  "repeatable": true,
+  "status": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "Slug"
+        }
+      },
+      "title": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Título",
+          "single": "heading1"
+        }
+      },
+      "code": {
+        "type": "Text",
+        "config": {
+          "label": "Código (LAB-NET-001)"
+        }
+      },
+      "tool": {
+        "type": "Select",
+        "config": {
+          "label": "Herramienta",
+          "options": [
+            "packet-tracer",
+            "wireshark",
+            "terminal"
+          ],
+          "default_value": "packet-tracer"
+        }
+      },
+      "kind": {
+        "type": "Select",
+        "config": {
+          "label": "Tipo",
+          "options": [
+            "guiado",
+            "diagnóstico",
+            "captura"
+          ],
+          "default_value": "guiado"
+        }
+      },
+      "objective": {
+        "type": "Text",
+        "config": {
+          "label": "Objetivo"
+        }
+      },
+      "topology": {
+        "type": "Text",
+        "config": {
+          "label": "Topología"
+        }
+      },
+      "symptom": {
+        "type": "Text",
+        "config": {
+          "label": "Síntoma"
+        }
+      },
+      "steps": {
+        "type": "Group",
+        "config": {
+          "label": "Pasos",
+          "fields": {
+            "cmd": {
+              "type": "Text",
+              "config": {
+                "label": "Comando"
+              }
+            },
+            "note": {
+              "type": "Text",
+              "config": {
+                "label": "Explicación"
+              }
+            }
+          }
+        }
+      },
+      "questions": {
+        "type": "Group",
+        "config": {
+          "label": "Preguntas",
+          "fields": {
+            "item": {
+              "type": "Text",
+              "config": {
+                "label": "Elemento"
+              }
+            }
+          }
+        }
+      },
+      "hints": {
+        "type": "Group",
+        "config": {
+          "label": "Pistas",
+          "fields": {
+            "text": {
+              "type": "Text",
+              "config": {
+                "label": "Pista"
+              }
+            }
+          }
+        }
+      },
+      "hypotheses": {
+        "type": "Group",
+        "config": {
+          "label": "Hipótesis",
+          "fields": {
+            "id": {
+              "type": "Text",
+              "config": {
+                "label": "ID"
+              }
+            },
+            "label": {
+              "type": "Text",
+              "config": {
+                "label": "Texto"
+              }
+            }
+          }
+        }
+      },
+      "correct_hypothesis": {
+        "type": "Text",
+        "config": {
+          "label": "ID de la hipótesis correcta"
+        }
+      },
+      "root_cause": {
+        "type": "Text",
+        "config": {
+          "label": "Causa raíz"
+        }
+      },
+      "fix": {
+        "type": "Group",
+        "config": {
+          "label": "Corrección",
+          "fields": {
+            "cmd": {
+              "type": "Text",
+              "config": {
+                "label": "Comando"
+              }
+            },
+            "note": {
+              "type": "Text",
+              "config": {
+                "label": "Explicación"
+              }
+            }
+          }
+        }
+      },
+      "verify": {
+        "type": "Group",
+        "config": {
+          "label": "Verificación",
+          "fields": {
+            "item": {
+              "type": "Text",
+              "config": {
+                "label": "Elemento"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "glossary_term",
+  "label": "Glossary Term",
+  "repeatable": true,
+  "status": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "term": {
+        "type": "Text",
+        "config": {
+          "label": "Término"
+        }
+      },
+      "definition": {
+        "type": "Text",
+        "config": {
+          "label": "Definición"
+        }
+      },
+      "tag": {
+        "type": "Text",
+        "config": {
+          "label": "Categoría"
+        }
+      }
+    }
+  }
+}
