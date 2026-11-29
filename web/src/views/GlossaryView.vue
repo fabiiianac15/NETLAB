@@ -78,9 +78,16 @@ onMounted(() => {
   shuffle()
   nextTick(bind)
 })
-watch(() => content.value.glossary, () => {
-  shuffle()
-  nextTick(bind)
+// Cuando llega el contenido de Prismic se conserva el orden y lo que el usuario ya hizo;
+// solo se baraja de nuevo si el conjunto de términos cambió.
+watch(() => content.value.glossary, (terms) => {
+  const byName = new Map(terms.map((t) => [t.term, t]))
+  const same = deck.value.length === terms.length && deck.value.every((t) => byName.has(t.term))
+  if (same) deck.value = deck.value.map((t) => byName.get(t.term)!)
+  else {
+    shuffle()
+    nextTick(bind)
+  }
 })
 onBeforeUnmount(() => drag?.kill())
 </script>
