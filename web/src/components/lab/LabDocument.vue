@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import CodeBlock from '../components/CodeBlock.vue'
-import InkLink from '../components/InkLink.vue'
-import { useContent } from '../composables/useContent'
-import { useProgress } from '../composables/useProgress'
+import CodeBlock from '../CodeBlock.vue'
+import InkLink from '../InkLink.vue'
+import { useContent } from '../../composables/useContent'
+import { useProgress } from '../../composables/useProgress'
 
 const props = defineProps<{ slug: string }>()
 const content = useContent()
