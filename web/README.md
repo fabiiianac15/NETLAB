@@ -31,6 +31,16 @@ Sin configurar nada, la web usa `src/content/local.ts`. Para editar desde Prismi
 
 Si Prismic falla o un tipo no tiene documentos, se usa el contenido local de ese tipo.
 
+Para subir de una vez el contenido local (5 lecciones, 5 laboratorios, 14 términos):
+
+```bash
+npm run prismic:migrate -- --dry-run                         # muestra qué se subiría
+PRISMIC_WRITE_TOKEN=xxx npm run prismic:migrate              # crea la "Migration release"
+PRISMIC_WRITE_TOKEN=xxx npm run prismic:migrate -- --publish # la crea y la publica
+```
+
+El token de escritura se genera en Settings → API & Security → Write APIs y nunca se guarda en el repositorio.
+
 ## Movimiento y accesibilidad
 
 - Con `prefers-reduced-motion` se desactivan Lenis, el swarm, los pins y el scrub; todo el contenido queda visible.
