@@ -29,22 +29,56 @@ test('lección: quiz con explicación y marcar completada actualiza el progreso'
   await expect(page.locator('.lesson.done')).toHaveCount(1)
 })
 
-test('laboratorio de diagnóstico: la solución solo aparece tras registrar hipótesis', async ({ page }) => {
+test('laboratorio interactivo: predecir, diagnosticar, corregir y verificar', async ({ page }) => {
   await page.goto('/laboratorio/configuracion-incorrecta')
-  await expect(page.getByText(/no sabe cómo devolver la respuesta/)).toHaveCount(0)
-  await page.getByRole('button', { name: 'Ver pista 1' }).click()
-  await expect(page.getByText('Comprueba IP, máscara y gateway de PC-A.')).toBeVisible()
+  const cli = page.locator('form.line input')
+  const runChip = async (name: string) => {
+    await page.getByRole('button', { name, exact: true }).first().click()
+    await page.getByRole('button', { name: 'Saltar animación' }).click({ timeout: 1500 }).catch(() => {})
+    await expect(cli).toBeEnabled()
+  }
 
-  await page.getByLabel('Una ACL bloquea ICMP').check()
-  await page.getByRole('button', { name: 'Registrar hipótesis' }).click()
-  await expect(page.getByText('Esa hipótesis no explica toda la evidencia.')).toBeVisible()
-  await page.getByRole('button', { name: 'Cambiar hipótesis' }).click()
+  await page.getByRole('button', { name: 'No', exact: true }).click()
+  await expect(page.getByText('Predijiste:')).toBeVisible()
 
-  await page.getByLabel(/El servidor no tiene gateway/).check()
-  await page.getByRole('button', { name: 'Registrar hipótesis' }).click()
-  await expect(page.getByText(/no sabe cómo devolver la respuesta/)).toBeVisible()
-  for (const box of await page.getByRole('checkbox').all()) await box.check()
-  await expect(page.getByText('Verificado')).toBeVisible()
+  await runChip('ping 192.168.20.10')
+  await expect(page.getByRole('log')).toContainText('recibidos = 0')
+  await expect(page.locator('.tr.icmp').first()).toBeVisible()
+
+  await runChip('ipconfig')
+  await page.getByRole('tab', { name: 'R1' }).click()
+  await runChip('show ip interface brief')
+  await expect(page.getByRole('log')).toContainText('192.168.20.1')
+
+  // hipótesis equivocada primero, luego la correcta
+  await page.getByRole('button', { name: 'Una ACL bloquea ICMP' }).click()
+  await expect(page.getByText('Esa opción no explica toda la evidencia.')).toBeVisible()
+  await page.getByRole('button', { name: /El servidor no tiene gateway/ }).click()
+
+  await page.getByRole('button', { name: /^Server,/ }).click()
+  await page.getByLabel('Puerta de enlace').fill('192.168.20.1')
+  await page.getByRole('button', { name: 'Aplicar' }).click()
+  await page.getByRole('button', { name: 'Cerrar panel' }).click()
+
+  await page.getByRole('tab', { name: 'PC-A' }).click()
+  await runChip('ping 192.168.20.10')
+  await expect(page.getByRole('log')).toContainText('recibidos = 4')
+  await expect(page.getByRole('heading', { name: 'Bien diagnosticado.' })).toBeVisible()
+})
+
+test('laboratorio DHCP: DORA en la captura y filtro', async ({ page }) => {
+  await page.goto('/laboratorio/dhcp-wireshark')
+  const cli = page.locator('form.line input')
+  await cli.fill('ipconfig /renew')
+  await cli.press('Enter')
+  await page.getByRole('button', { name: 'Saltar animación' }).click({ timeout: 1500 }).catch(() => {})
+  await expect(cli).toBeEnabled()
+  await expect(page.locator('.tr.dhcp')).toHaveCount(4)
+  await page.locator('#cap-filter').fill('tcp.flags.banana == 1')
+  await expect(page.getByRole('alert')).toBeVisible()
+  await page.locator('#cap-filter').fill('dhcp && eth.dst == ff:ff:ff:ff:ff:ff')
+  await expect(page.locator('.tr.dhcp')).toHaveCount(4)
+  await expect(page.getByRole('button', { name: /Cliente, 192\.168\.10\.100/ })).toBeAttached()
 })
 
 test('glosario: buscar filtra términos y la flashcard gira con teclado', async ({ page }) => {
